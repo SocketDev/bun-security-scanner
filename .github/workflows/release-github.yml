@@ -54,23 +54,7 @@ jobs:
         env:
           INPUT_TAG: ${{ inputs.tag }}
           REF_NAME: ${{ github.ref_name }}
-        run: |
-          set -euo pipefail
-          TAG="${INPUT_TAG:-${REF_NAME}}"
-          TAG_REF="refs/tags/${TAG}"
-          if ! git check-ref-format "${TAG_REF}" ||
-             ! git rev-parse --verify "${TAG_REF}^{commit}" >/dev/null; then
-            echo "::error::Tag ${TAG} is not present in this checkout."
-            exit 1
-          fi
-          VERSION="$(git show "${TAG_REF}:package.json" |
-            node -p 'JSON.parse(require("node:fs").readFileSync(0, "utf8")).version')"
-          if [ "${TAG}" != "v${VERSION}" ]; then
-            echo "::error::Tag ${TAG} does not match its package version ${VERSION}."
-            exit 1
-          fi
-          echo "tag=${TAG}" >> "${GITHUB_OUTPUT}"
-          echo "version=${VERSION}" >> "${GITHUB_OUTPUT}"
+        run: node scripts/ci/resolve-release-tag.mjs
       - name: Check npm publication
         if: ${{ github.event_name == 'push' || inputs.release }}
         env:
