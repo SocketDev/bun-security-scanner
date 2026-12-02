@@ -35,7 +35,7 @@
     "check": "pnpm run build && pnpm test",
     "clean": "node scripts/repo/clean.mts",
     "prepublishOnly": "node scripts/repo/prepublish.mts",
-    "test": "bun test test/index.test.mts test/modes/authenticated.test.mts test/modes/unauthenticated.test.mts test/retired-api-token.test.mts test/scanner-bootstrap.test.mts test/dist.test.mts test/fuzz-options.test.mts test/repo/integration/gitignore.test.mts test/repo/unit/advisories.test.mts test/repo/unit/build.test.mts test/repo/unit/clean.test.mts test/repo/unit/scanner-factory.test.mts"
+    "test": "bun test test/index.test.mts test/modes/authenticated.test.mts test/modes/unauthenticated.test.mts test/retired-api-token.test.mts test/scanner-bootstrap.test.mts test/dist.test.mts test/fuzz-options.test.mts test/repo/integration/gitignore.test.mts test/repo/unit/advisories.test.mts test/repo/unit/build.test.mts test/repo/unit/clean.test.mts test/repo/unit/scanner-factory.test.mts test/scripts/ci/setup-node.test.mts test/scripts/ci/resolve-release-tag.test.mts"
   },
   "devDependencies": {
     "@sinclair/typebox": "catalog:",
