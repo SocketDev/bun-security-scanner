@@ -46,12 +46,9 @@ jobs:
           git checkout --quiet --detach "$GITHUB_SHA"
       - name: Set up Node.js
         run: node scripts/ci/setup-node.mjs
-      - name: Install pnpm
-        run: npm install --global pnpm@12.14.0
+      - uses: ./.github/actions/setup-tools
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
-      - name: Install Bun
-        run: npm install --global bun@1.4.4
       - name: Verify package
         run: pnpm run check
       - name: Publish package
