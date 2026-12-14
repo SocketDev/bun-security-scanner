@@ -1,0 +1,57 @@
+name: '📦 npm publish'
+run-name: '📦 npm publish'
+
+on:
+  workflow_dispatch:
+    inputs:
+      dist-tag:
+        description: npm dist-tag. Bump to an unpublished package version before dispatching.
+        required: true
+        type: string
+        default: latest
+
+permissions:
+  contents: read
+
+concurrency:
+  group: npm-publish-${{ github.repository }}
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: ${{ github.ref == format('refs/heads/{0}', github.event.repository.default_branch) }}
+    name: Publish npm package
+    runs-on: ubuntu-26.04
+    timeout-minutes: 30
+    environment: publish-npm
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - name: Checkout
+        shell: bash
+        env:
+          CHECKOUT_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git init --quiet
+          git config --local core.autocrlf false
+          git remote add origin "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git"
+          auth="$(printf 'x-access-token:%s' "$CHECKOUT_TOKEN" | base64 | tr -d '\r\n')"
+          printf '::add-mask::%s\n' "$auth"
+          GIT_CONFIG_COUNT=1 \
+            GIT_CONFIG_KEY_0="http.$GITHUB_SERVER_URL/.extraheader" \
+            GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $auth" \
+            git fetch --quiet --no-tags --depth=1 origin "$GITHUB_SHA"
+          git checkout --quiet --detach "$GITHUB_SHA"
+      - name: Set up Node.js
+        run: node scripts/ci/setup-node.mjs
+      - uses: ./.github/actions/setup-tools
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+      - name: Verify package
+        run: pnpm run check
+      - name: Publish package
+        env:
+          DIST_TAG: ${{ inputs.dist-tag }}
+        run: npm publish --provenance --access public --registry https://registry.npmjs.org/ --tag "$DIST_TAG"

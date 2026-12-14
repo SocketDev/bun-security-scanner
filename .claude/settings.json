@@ -1,0 +1,28 @@
+{
+  "env": {
+    "AI_BALANCER_ENABLED": "1",
+    "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1",
+    "COREPACK_ENABLE_PROJECT_SPEC": "0",
+    "DISABLE_TELEMETRY": "1",
+    "DO_NOT_TRACK": "1",
+    "NO_UPDATE_NOTIFIER": "1",
+    "OTEL_SDK_DISABLED": "true",
+    "SFW_TELEMETRY_DISABLED": "true"
+  },
+  "permissions": {
+    "allow": [
+      "Bash(gh release create:*)",
+      "SendMessage"
+    ],
+    "deny": [
+      "Bash(npm publish:*)",
+      "Bash(pnpm publish:*)",
+      "Bash(yarn publish:*)"
+    ],
+    "ask": [
+      "Bash(git push --force:*)",
+      "Bash(git push -f:*)",
+      "Bash(git push --force-with-lease:*)"
+    ]
+  }
+}

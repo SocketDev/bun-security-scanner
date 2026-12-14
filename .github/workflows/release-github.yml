@@ -1,0 +1,78 @@
+name: '🚀 GitHub release'
+run-name: '🚀 GitHub release'
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      release:
+        description: Publish the GitHub release. False prints the release plan.
+        required: true
+        type: boolean
+        default: false
+      tag:
+        description: Existing version tag. Tag pushes use the pushed tag.
+        required: false
+        type: string
+        default: ''
+
+permissions:
+  contents: read
+
+concurrency:
+  group: github-release-${{ github.repository }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    name: Create GitHub release
+    runs-on: ubuntu-26.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout
+        shell: bash
+        env:
+          CHECKOUT_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git init --quiet
+          git config --local core.autocrlf false
+          git remote add origin "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git"
+          auth="$(printf 'x-access-token:%s' "$CHECKOUT_TOKEN" | base64 | tr -d '\r\n')"
+          printf '::add-mask::%s\n' "$auth"
+          GIT_CONFIG_COUNT=1 \
+            GIT_CONFIG_KEY_0="http.$GITHUB_SERVER_URL/.extraheader" \
+            GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $auth" \
+            git fetch --quiet --tags origin \
+            '+refs/heads/*:refs/remotes/origin/*' "$GITHUB_SHA"
+          git checkout --quiet --detach "$GITHUB_SHA"
+      - name: Validate version and tag
+        id: tag
+        env:
+          INPUT_TAG: ${{ inputs.tag }}
+          REF_NAME: ${{ github.ref_name }}
+        run: node scripts/ci/resolve-release-tag.mjs
+      - name: Check npm publication
+        if: ${{ github.event_name == 'push' || inputs.release }}
+        env:
+          VERSION: ${{ steps.tag.outputs.version }}
+        run: npm view "@socketsecurity/bun-security-scanner@${VERSION}" version
+      - name: Print release plan
+        if: ${{ github.event_name == 'workflow_dispatch' && !inputs.release }}
+        env:
+          TAG: ${{ steps.tag.outputs.tag }}
+          VERSION: ${{ steps.tag.outputs.version }}
+        run: |
+          echo "Dry run: publish GitHub release ${TAG} for npm version ${VERSION}."
+      - name: Publish GitHub release
+        if: ${{ github.event_name == 'push' || inputs.release }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.tag.outputs.tag }}
+        run: |
+          set -euo pipefail
+          gh release create "${TAG}" --draft --verify-tag --generate-notes
+          gh release edit "${TAG}" --draft=false

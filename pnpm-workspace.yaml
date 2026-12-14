@@ -1,0 +1,377 @@
+catalog:
+  '@mdn/browser-compat-data': 8.1.5
+  '@modelcontextprotocol/client': 2.3.1
+  '@ultrathink/acorn.rs.wasm': 0.2.0
+  'ata-validator': 1.47.0
+  'brace-expansion': 5.0.12
+  'dtu-github-actions': 0.18.1
+  # shadscan — shadcn UI audit CLI for the design skills (missing UI
+  # fundamentals report). Exact-pinned; the whole package is younger than
+  # the soak window, so it carries a minimumReleaseAgeExclude entry below.
+  '@shadscan/cli': 0.17.0
+  '@sinclair/typebox': 0.34.52
+  'ecc-agentshield': 1.6.0
+  'fallow': 3.32.0
+  'mcp-tada': 0.5.0
+  'run-local-ci': 0.18.1
+  'sharp': 0.35.5
+  'typebox': 1.3.36
+  '@socketregistry/packageurl-js': 1.6.0
+  # -stable aliases: pnpm `overrides:` can't redirect a package's own
+  # name when used INSIDE that same package — Node ESM treats it as a
+  # self-reference and resolves through the local exports map, not
+  # the override. The 4 Socket-published packages therefore need a
+  # SECOND name (`<canonical>-stable`) aliased via `npm:` to the
+  # published version. Build / hook / script / config code uses the
+  # -stable name so it always resolves to the published catalog
+  # version regardless of where the importing file lives. src/ +
+  # test/ code uses the canonical name because vitest aliases that
+  # to local src/.
+  '@socketregistry/packageurl-js-stable': 'npm:@socketregistry/packageurl-js@1.6.0'
+  '@socketsecurity/lib': 7.1.0
+  '@socketsecurity/lib-stable': 'npm:@socketsecurity/lib@7.1.0'
+  '@socketsecurity/registry': 2.0.5
+  '@socketsecurity/registry-stable': 'npm:@socketsecurity/registry@2.0.5'
+  '@socketsecurity/sdk': 4.2.0
+  '@socketsecurity/sdk-stable': 'npm:@socketsecurity/sdk@4.2.0'
+  '@types/mdast': 4.0.4
+  '@types/node': 26.6.4
+  '@types/semver': 7.8.0
+  '@types/shell-quote': 1.7.5
+  'compromise': 14.18.0
+  'fast-check': 4.10.2
+  'magic-string': 1.4.3
+  'markdownlint-cli2': 0.23.3
+  'mdast-util-from-markdown': 2.1.0
+  # GFM pair for render-faithful markdown parsing (tables, footnotes,
+  # strikethrough, autolinks) — mdast-util-from-markdown must always be
+  # combined with micromark-extension-gfm + mdast-util-gfm.
+  'mdast-util-gfm': 3.1.0
+  # The serializer half, for tools that legitimately EMIT markdown; edits to
+  # existing documents stay position-based (never a whole-doc round-trip).
+  'mdast-util-to-markdown': 2.2.0
+  'micromark': 4.0.3
+  'micromark-extension-gfm': 3.0.0
+  'minimatch': 10.2.6
+  'neosanitize': 0.5.0
+  'nock': 14.0.17
+  'npm-high-impact': 1.13.0
+  'oxfmt': 0.72.0
+  'oxlint': 1.87.0
+  'oxlint-tsgolint': 7.0.2003
+  # parse5 — the HTML parser half of the markdown story. mdast hands raw HTML
+  # back as an opaque `html` node (README `<picture>`/`<img>` blocks), so
+  # attribute-level edits need parse5's per-attribute source locations to land
+  # on a real attribute value instead of a string match. Paired with the mdast
+  # + micromark GFM entries above; see lib/markdown-ast.mts.
+  'parse5': 8.0.1
+  'playwright-core': 1.64.0
+  # portless — stable HTTPS `.localhost` URLs for local page tests and rendered UI checks.
+  'portless': 0.15.7
+  # Direct bundler pin for repos that run rolldown as their build
+  # (socket-packageurl-js, socket-webext, the trusted-publisher
+  # extension, and the in-progress esbuild→rolldown migrations).
+  # Single-sourcing the version here stops the per-repo drift
+  # (was 1.0.0 / 1.0.1 / 1.0.2 across adopters). Matches the
+  # vite-bundled rolldown (8.0.14 → 1.0.2); the per-platform
+  # @rolldown/binding-* + @oxc-project/types stay as soak-excluded
+  # transitives (consumers depend on `rolldown` only).
+  'regjsparser': 0.13.4
+  # Held at 1.2.8: 1.2.9 SIGSEGVs on darwin-x64 in build-hook-bundle.mts,
+  # confirmed deterministic (retry doesn't help). rolldown/rolldown#10926.
+  # DO NOT bump past 1.2.8 until that issue is resolved.
+  'rolldown': 1.2.12
+  'semver': 7.8.5
+  'shell-quote': 1.12.0
+  'taze': 21.3.0
+  # vite 8.0.16 swaps esbuild → rolldown natively (bundles rolldown
+  # 1.0.2) and patches the <=8.0.15 advisories (GHSA-fx2h-pf6j-xcff
+  # high, GHSA-v6wh-96g9-6wx3 medium). Tracked here so the pnpm
+  # override below pins every transitive `vite` (vitest, @vitest/*,
+  # plugin authors) to it.
+  'typescript': 7.1.0-dev.20261008.1
+  'vitest': 5.0.3
+  '@vitest/coverage-v8': 5.0.3
+  '@bcoe/v8-coverage': 1.0.2
+  ast-v8-to-istanbul: 1.0.7
+  'chrome-devtools-mcp': 1.10.1
+  '@playwright/mcp': 0.0.83
+  '@vitest/ui': 5.0.3
+  'bun-types': 1.4.2
+  c8: 12.0.0
+  '@anthropic-ai/claude-code': 2.1.294
+  # comptime 0.1.0 — Zig-inspired build-time evaluation for Rolldown/Vite.
+  # Wraps comptime(() => expr) calls; the Rolldown plugin evaluates them at
+  # build time and replaces the call site with the serialized literal result.
+  # Use in rolldown.config.mts for any repo with a Rolldown build.
+  # published: 2026-05-07 (26 days, past 7-day soak)
+  'comptime': 0.1.0
+  'rolldown-plugin-dts': 0.28.6
+  'svgo': 4.1.0
+  'vite': 8.3.4
+  'vitiate': 0.3.1
+  '@vitiate/core': 0.3.1
+  'yaml': 2.9.1
+
+# pnpm `overrides` block — two purposes:
+#
+# 1. Force every transitive `vite` resolution to the catalog'd 8.0.13.
+#    Vitest 4.1.6 advertises support for `vite: ^6.0.0 || ^7.0.0 || ^8.0.0`,
+#    so the bump is compatible. The override is what actually removes
+#    esbuild from the install tree — without it, vitest would still
+#    resolve vite ^6.x.
+#
+# 2. Force every consumer of Socket's own packages to resolve through
+#    the catalog-pinned published versions. The `catalog:` form rewrites
+#    `workspace:*`, `^x.y.z`, and bare-version specs alike to the version
+#    in the default `catalog:` block above. This is the safety property
+#    that prevents accidental local-checkout resolution when a sibling
+#    repo is on disk: even if a downstream package declares
+#    `"@socketsecurity/lib": "workspace:*"`, pnpm rewrites it to the
+#    pinned npm version instead of a sibling working tree.
+overrides:
+  '@polka/url': '1.0.0-next.29'
+  '@sinclair/typebox': 'catalog:'
+  '@socketregistry/packageurl-js': 'catalog:'
+  '@socketsecurity/lib': 'catalog:'
+  '@socketsecurity/registry': 'catalog:'
+  '@socketsecurity/sdk': 'catalog:'
+  '@swc/core': '1.16.1'
+  '@vitiate/core@0.3.1>@swc/core': '1.15.41'
+  'brace-expansion@>=4': '5.0.12'
+  'chalk@>=5': '5.6.2'
+  'es-define-property': 'npm:@socketregistry/es-define-property@1.0.7'
+  'es-set-tostringtag': 'npm:@socketregistry/es-set-tostringtag@1.0.10'
+  'function-bind': 'npm:@socketregistry/function-bind@1.0.7'
+  'glob': '13.0.6'
+  'gopd': 'npm:@socketregistry/gopd@1.0.7'
+  'has-symbols': 'npm:@socketregistry/has-symbols@1.0.7'
+  'has-tostringtag': 'npm:@socketregistry/has-tostringtag@1.0.7'
+  'hasown': 'npm:@socketregistry/hasown@1.0.7'
+  'iconv-lite': '0.7.3'
+  'isexe@>=3': '4.0.0'
+  'js-yaml@>=5.0.0 <5.2.2': '5.4.3'
+  'lru-cache@>=10': '11.5.3'
+  'magic-string': '1.4.3'
+  'mime-db': '1.54.0'
+  'mime-types@>=3': '3.0.2'
+  'minimatch@>=3': '10.2.6'
+  'minipass@>=4': '7.1.3'
+  'postcss@>=8': '8.5.29'
+  'safe-buffer': 'npm:@socketregistry/safe-buffer@1.0.9'
+  'safer-buffer': 'npm:@socketregistry/safer-buffer@1.0.10'
+  'semver@>=5.0.0 <7.6.0': '7.8.5'
+  'side-channel': 'npm:@socketregistry/side-channel@1.0.10'
+  'ssri@>=12': '13.0.1'
+  'string-width@>=5': '8.3.0'
+  'tinyexec': '1.3.1'
+  'typebox': 'catalog:'
+  'undici@<6': '6.28.0'
+  'update-notifier@>=4.0.0': '7.3.1'
+  'uuid': '11.1.1'
+  'which': '7.0.0'
+  'wrap-ansi@>=8': '9.0.2'
+  'yaml@2': '2.9.1'
+
+  # Repo-specific overrides below.
+  # Dedup: @grpc/proto-loader 0.7 (dockerode direct) vs 0.8 (via @grpc/grpc-js,
+  # also a dockerode dep). The 0.7->0.8 diff only touches an internal
+  # `createMessageDefinition` helper signature; the public `loadSync`/`load`
+  # API dockerode's session.js calls is unchanged. Collapse unscoped to 0.8.1.
+  '@grpc/proto-loader': '0.8.1'
+  # Dedup: @types/unist is types-only (no runtime), pulled transitively by the
+  # markdown tooling at both v2 and v3. Collapse v2→v3 — a types-only major is
+  # not type-checked transitively (skipLibCheck), so the redirect is safe and
+  # drops one duplicate from the dev tree.
+  '@types/unist@2': '3.0.3'
+  # Dedup compat shim: ansi-regex 5 (CJS yargs@17 cluster) vs 6 (ESM,
+  # markdownlint). See the patchedDependencies comment for the shim.
+  'ansi-regex': '6.4.0'
+  # Dedup: color-convert 0.5.3 is a declared-but-unused dependency of
+  # css-color-converter@2.0.0 (badge-maker) — its lib/index.js never
+  # `require`s color-convert at all, so the 0.5.3 resolution is dead weight.
+  # Collapse unscoped to color-convert 2.0.1 (already present via
+  # ansi-styles -> wrap-ansi -> cliui -> yargs).
+  'color-convert': '2.0.1'
+  # Dedup: commander 8 (katex's cli.js, via micromark-extension-math ->
+  # markdownlint) vs 11 (svgo). katex's cli.js only uses `.version()`,
+  # `.option()`, `.parse()`, `.opts()` — stable across commander 8-11.
+  # Verified: program.parse(['-i','in.tex']).opts() returns {input:'in.tex'}
+  # under commander@11.1.0. Collapse unscoped to 11.1.0.
+  'commander': '11.1.0'
+  # Dedup compat shim: content-type 1 (body-parser direct) vs 2 (via type-is,
+  # also a body-parser dep). See the patchedDependencies comment for the API
+  # break + the shim that restores it.
+  'content-type': '2.1.0'
+  # Dedup: css-tree 2.2.1 (csso, pinned ~2.2.0, via svgo) vs 3.2.1 (svgo
+  # direct). css-tree 3's changelog lists deep AST-shape breaks (Block/Ratio/
+  # MediaFeature node shape, List.getSize()->size), but none touch the
+  # surface csso actually exercises: functionally verified csso.minify()
+  # (restructure on/off, !important merging, shorthand collapse, @supports,
+  # @font-face/unicode-range, duplicate url() backgrounds) and a full
+  # svgo.optimize() pass (preset-default, inlineStyles + minifyStyles) both
+  # forced onto css-tree@3.2.1 and produced correct output. Collapse unscoped
+  # to 3.2.1.
+  'css-tree': '3.2.1'
+  'is-interactive': 'npm:@socketregistry/is-interactive@1.0.6'
+  'is-unicode-supported': 'npm:@socketregistry/is-unicode-supported@1.0.5'
+  'json-stable-stringify': 'npm:@socketregistry/json-stable-stringify@1.0.14'
+  # Dependabot transitive-advisory pin (soaked, semver-compatible).
+  'markdown-it': '14.3.2'
+  # Dedup: picomatch 2 (micromatch, via fast-glob -> globby ->
+  # markdownlint-cli2) vs 4 (fdir/tinyglobby, via vite/vitest). micromatch's
+  # `picomatch(glob, options, returnState)` call and its
+  # `require('picomatch/lib/utils')` surface (isObject, isWindows,
+  # toPosixSlashes) are unchanged; the one behavior diff (utils.isWindows()
+  # no longer reads an options override) is never hit — neither fast-glob nor
+  # globby ever pass a `windows` option. Collapse unscoped to 4.0.4.
+  'picomatch': '4.0.7'
+  'protobufjs': '7.6.6'
+  'rolldown': 'catalog:'
+  # sharp 0.35.0 dropped its install script (source compile is opt-in); pin the
+  # logo generator's sharp to 0.35.3 so it stays on a no-build-script line — its
+  # prebuilt @img/sharp-* binaries cover the rasterize + animated-GIF encode.
+  'sharp': '0.35.5'
+  'string-width': '8.3.0'
+  # Dedup compat shim: strip-ansi 6 (CJS yargs@17 cluster) vs 7 (ESM,
+  # via string-width@8 -> markdownlint). See the patchedDependencies comment
+  # for the shim.
+  'strip-ansi': '7.2.0'
+  'vite': 'catalog:'
+  'which@>=4': '7.0.0'
+  'yaml': '2.9.1'
+
+trustPolicyExcludePrune: true
+autoInstallPeers: true
+
+# pnpm 11's packageManager-version-check failure policy. `warn` lets the
+# install proceed with a mismatched pnpm (emitting a warning) rather than
+# hard-failing. `error` is the default when the field is absent — socket-lib
+# had `error` while the wheelhouse lacked the field, which blocked commits
+# under a dev pnpm that differed from the `packageManager` pin. `warn` keeps
+# the pin informational without blocking CI or local dev.
+pmOnFail: warn
+autoDedupe: true
+savePrefix: ''
+saveTypes: true
+progress: false
+
+# Refuse transitive (sub-) deps declared via git/tarball/local-tarball
+# specs. Direct git deps in this repo are still allowed; this only
+# affects what nested dependencies are permitted. Defends against a
+# package listing a git URL in its own dependencies — a supply-chain
+# vector that bypasses npm registry validation. pnpm's current
+# default is `false`; declared explicitly so a future default flip
+# can't silently widen the trust boundary.
+blockExoticSubdeps: true
+
+# Opt out of pnpm's packageManager-version self-check. CI installs pnpm from
+# its native bin via the shared setup workflow, not corepack, so the runner's
+# pnpm legitimately differs from the `packageManager` pin (which is
+# informational, not a version to enforce). Without this, pnpm hard-fails
+# ("This project is configured to use <pin> ... your current pnpm is <run>")
+# the moment the runner's pnpm differs from the pin.
+enablePrePostScripts: true
+
+# Soak time for external-tools updates: minutes a release must have
+# existed before the repository considers it
+# (mirrors pnpm's `minimumReleaseAge` for npm catalog entries). 10080
+# minutes = 7 days.
+minimumReleaseAge: 10080
+resolutionMode: 'highest'
+saveExact: true
+trustPolicy: no-downgrade
+enableGlobalVirtualStore: true
+
+# Refuse transitive (sub-) deps declared via git/tarball/local-tarball
+# specs. Direct git deps in this repo are still allowed; this only
+# affects what nested dependencies are permitted. Defends against a
+# package listing a git URL in its own dependencies — a supply-chain
+# vector that bypasses npm registry validation. pnpm's current
+# default is `false`; declared explicitly so a future default flip
+# can't silently widen the trust boundary.
+minimumReleaseAgeExclude:
+  - '@socketoverride/*'
+  - '@socketregistry/*'
+  - '@socketsecurity/*'
+  - sfw
+  - socket
+  - '@stuie/*'
+  - '@ultrathink/*'
+  - '@sdxgen/*'
+  - sdxgen
+  - '@abitious/*'
+  - '@decmpfs/*'
+  - '@node-smol/*'
+  - sockeye
+  - 'sfw'
+  - 'socket'
+  - 'sdxgen'
+  - 'sockeye'
+  # published: 2026-10-06 | removable: 2026-10-13
+  - '@ata-validator/native-darwin-arm64@1.46.0'
+  # published: 2026-10-06 | removable: 2026-10-13
+  - '@ata-validator/native-darwin-x64@1.46.0'
+  # published: 2026-10-06 | removable: 2026-10-13
+  - '@ata-validator/native-linux-arm64-gnu@1.46.0'
+  # published: 2026-10-06 | removable: 2026-10-13
+  - '@ata-validator/native-linux-arm64-musl@1.46.0'
+  # published: 2026-10-06 | removable: 2026-10-13
+  - '@ata-validator/native-linux-x64-gnu@1.46.0'
+  # published: 2026-10-06 | removable: 2026-10-13
+  - '@ata-validator/native-linux-x64-musl@1.46.0'
+  # published: 2026-10-06 | removable: 2026-10-13
+  - '@ata-validator/native-win32-x64@1.46.0'
+  # published: 2026-10-06 | removable: 2026-10-13
+  - 'ata-validator@1.46.0'
+  # published: 2026-10-10 | removable: 2026-10-17
+  - '@pnpm/exe.android-arm64@12.12.0'
+  # published: 2026-10-10 | removable: 2026-10-17
+  - '@pnpm/exe.android-x64@12.12.0'
+  # published: 2026-10-10 | removable: 2026-10-17
+  - '@pnpm/exe.darwin-arm64@12.12.0'
+  # published: 2026-10-10 | removable: 2026-10-17
+  - '@pnpm/exe.darwin-x64@12.12.0'
+  # published: 2026-10-10 | removable: 2026-10-17
+  - '@pnpm/exe.freebsd-x64@12.12.0'
+  # published: 2026-10-10 | removable: 2026-10-17
+  - '@pnpm/exe.linux-arm64-musl@12.12.0'
+  # published: 2026-10-10 | removable: 2026-10-17
+  - '@pnpm/exe.linux-arm64@12.12.0'
+  # published: 2026-10-10 | removable: 2026-10-17
+  - '@pnpm/exe.linux-ppc64@12.12.0'
+  # published: 2026-10-10 | removable: 2026-10-17
+  - '@pnpm/exe.linux-riscv64@12.12.0'
+  # published: 2026-10-10 | removable: 2026-10-17
+  - '@pnpm/exe.linux-s390x@12.12.0'
+  # published: 2026-10-10 | removable: 2026-10-17
+  - '@pnpm/exe.linux-x64-musl@12.12.0'
+  # published: 2026-10-10 | removable: 2026-10-17
+  - '@pnpm/exe.linux-x64@12.12.0'
+  # published: 2026-10-10 | removable: 2026-10-17
+  - '@pnpm/exe.win32-arm64@12.12.0'
+  # published: 2026-10-10 | removable: 2026-10-17
+  - '@pnpm/exe.win32-x64@12.12.0'
+  # published: 2026-10-10 | removable: 2026-10-17
+  - 'pnpm@12.12.0'
+
+allowBuilds:
+  # The CLI's postinstall is its own installer bootstrap; unneeded as a dep.
+  '@anthropic-ai/claude-code': false
+  # Optional native addon for ssh2 crypto acceleration; JS fallback is fine.
+  cpu-features: false
+  # Ships prebuilt dist; its postinstall codegen isn't needed as a dependency.
+  protobufjs: false
+  # Puppeteer is unused; decline a future transitive Chrome download.
+  puppeteer: false
+  # Native bindings are optional (cpu-features above); pure-JS paths suffice.
+  ssh2: false
+  # sdk 4.0.3 ships a `preinstall` bootstrap script in the published tarball;
+  # it is repo-setup tooling and is unneeded when consumed as a dep.
+  '@socketsecurity/sdk': false
+includeWorkspaceRoot: true
+peerDependencyRules:
+  allowedVersions:
+    '@socketsecurity/lib>typescript': 7.0.2
+    '@socketsecurity/registry>typescript': 7.0.2
+    mcp-tada>typescript: 7.0.2
