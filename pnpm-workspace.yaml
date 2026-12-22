@@ -32,8 +32,7 @@ catalog:
   '@socketsecurity/lib-stable': 'npm:@socketsecurity/lib@7.1.0'
   '@socketsecurity/registry': 2.0.5
   '@socketsecurity/registry-stable': 'npm:@socketsecurity/registry@2.0.5'
-  '@socketsecurity/sdk': 4.2.0
-  '@socketsecurity/sdk-stable': 'npm:@socketsecurity/sdk@4.2.0'
+  '@socketsecurity/sdk': 4.6.1
   '@types/mdast': 4.0.4
   '@types/node': 26.6.4
   '@types/semver': 7.8.0
