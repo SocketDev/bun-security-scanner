@@ -2,6 +2,7 @@ import { afterEach, beforeEach, describe, expect, spyOn, test } from 'bun:test'
 import nock from 'nock'
 import http from 'node:http'
 import https from 'node:https'
+import { retiredApiTokenFixture } from '../../retired-api-token.fixture.mts'
 
 const TOKEN_ALIASES = [
   'SOCKET_API_TOKEN',
@@ -151,6 +152,12 @@ export function scannerTransportTests(config: {
         )
       })
     }
+    test('rejects the retired key before making a request', async () => {
+      process.env['SOCKET_API_TOKEN'] = retiredApiTokenFixture
+      await expect(config.loadScanner()).rejects.toThrow('retired Socket API token')
+      expect(requests).toHaveLength(0)
+      expect(destinations).toHaveLength(0)
+    })
     test('free HTTP transport parses its fixture response', async () => {
       const endpoint = nock('https://firewall-api.socket.dev')
         .get(`/purl/${encodeURIComponent(PURL)}`)

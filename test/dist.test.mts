@@ -1,6 +1,8 @@
 // socket-lint: mirror-exempt — verifies built scanner HTTP transports with mocked providers.
-import { existsSync } from 'node:fs'
+import { expect, test } from 'bun:test'
+import { existsSync, readFileSync } from 'node:fs'
 import path from 'node:path'
+import { retiredApiTokenFixture } from './retired-api-token.fixture.mts'
 import { scannerTransportTests } from './repo/_shared/scanner-transport.mts'
 
 const distEntry = path.join(import.meta.dir, '..', 'dist', 'index.js')
@@ -14,4 +16,8 @@ scannerTransportTests({
     )
     return scanner as Bun.Security.Scanner
   },
+})
+
+test.skipIf(!existsSync(distEntry))('the scanner bundle omits the retired API key', () => {
+  expect(readFileSync(distEntry, 'utf8').includes(retiredApiTokenFixture)).toBe(false)
 })

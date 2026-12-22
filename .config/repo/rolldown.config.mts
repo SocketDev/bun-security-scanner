@@ -13,6 +13,7 @@ import path from 'node:path'
 import process from 'node:process'
 
 import { createLibStubPlugin } from './rolldown/lib-stub.mts'
+import { createRetiredSdkTokenPlugin } from './rolldown/retired-sdk-token.mts'
 import { REPO_ROOT } from '../../scripts/repo/runtime.mts'
 
 import type { OutputOptions, Plugin, RolldownOptions } from 'rolldown'
@@ -86,6 +87,7 @@ export const buildConfig: RolldownOptions & { output: OutputOptions } = {
   platform: 'node',
   plugins: [
     createLibStubPlugin({ stubPattern: LIB_STUB_PATTERN }),
+    createRetiredSdkTokenPlugin(path.join(srcPath, 'retired-api-token.mts')),
     createNodeProtocolPlugin(),
   ],
   transform: {

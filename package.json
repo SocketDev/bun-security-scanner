@@ -44,7 +44,6 @@
     "@socketsecurity/lib": "catalog:",
     "@socketsecurity/lib-stable": "catalog:",
     "@socketsecurity/sdk": "catalog:",
-    "@socketsecurity/sdk-stable": "catalog:",
     "@types/node": "catalog:",
     "bun-types": "catalog:",
     "fast-check": "catalog:",
