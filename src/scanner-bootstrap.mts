@@ -12,6 +12,15 @@ import { artifactsToAdvisories } from './advisories.mts'
 import { authenticated } from './modes/authenticated.mts'
 import { unauthenticated } from './modes/unauthenticated.mts'
 import { throwIfRetiredApiToken } from './retired-api-token.mts'
+import {
+  DEFAULT_TARBALL_ORIGIN_POLICY,
+  isSourceSpec,
+  parseTarballOriginPolicy,
+  tarballOriginAdvisories,
+  TRUSTED_REGISTRIES_ENV,
+  UNTRUSTED_REGISTRY_LEVEL_ENV,
+} from './tarball-origin.mts'
+import type { TarballOriginPolicy } from './tarball-origin.mts'
 import type { ScannerImplementation } from './types.mts'
 
 const logger = getDefaultLogger()
@@ -61,6 +70,10 @@ export function advanceScannerTokenResolution(
 }
 
 export async function bootstrapScanner(): Promise<Bun.Security.Scanner> {
+  const originPolicy = parseTarballOriginPolicy({
+    trustedRegistries: Bun.env[TRUSTED_REGISTRIES_ENV],
+    level: Bun.env[UNTRUSTED_REGISTRY_LEVEL_ENV],
+  })
   const token = await resolveScannerToken({
     envToken: readScannerApiTokenSync(),
     platform: process.platform,
@@ -73,17 +86,25 @@ export async function bootstrapScanner(): Promise<Bun.Security.Scanner> {
       'Socket Security Scanner free mode. Set SOCKET_API_TOKEN to use your Socket org settings.',
     )
   }
-  return createSecurityScanner(token ? authenticated(token) : unauthenticated())
+  return createSecurityScanner(
+    token ? authenticated(token) : unauthenticated(),
+    originPolicy,
+  )
 }
 
 export function createSecurityScanner(
   implementation: ScannerImplementation,
+  originPolicy: TarballOriginPolicy = DEFAULT_TARBALL_ORIGIN_POLICY,
 ): Bun.Security.Scanner {
   return {
     async scan({ packages }) {
-      const results: Bun.Security.Advisory[] = []
-      while (packages.length) {
-        for await (const artifacts of implementation(packages)) {
+      const results = tarballOriginAdvisories(packages, originPolicy)
+      // A source spec can contain credentials or paths. Never send it as an npm version.
+      const lookups = packages.filter(
+        pkg => pkg && !isSourceSpec(pkg.version),
+      )
+      while (lookups.length) {
+        for await (const artifacts of implementation(lookups)) {
           results.push(...artifactsToAdvisories(artifacts))
         }
       }
