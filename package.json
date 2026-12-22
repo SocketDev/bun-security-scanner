@@ -44,7 +44,6 @@
     "@socketsecurity/lib": "catalog:",
     "@socketsecurity/lib-stable": "catalog:",
     "@socketsecurity/sdk": "catalog:",
-    "@socketsecurity/sdk-stable": "catalog:",
     "@types/node": "catalog:",
     "bun-types": "catalog:",
     "fast-check": "catalog:",
@@ -62,7 +61,7 @@
       },
       {
         "name": "pnpm",
-        "version": ">=12.12.0",
+        "version": ">=12.23.0",
         "onFail": "error"
       }
     ]
