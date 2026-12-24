@@ -40,10 +40,28 @@ project files and logs.
 
 ## Scan behavior
 
-The scanner handles the package checks Bun requests through its provider API.
-It batches requests to reduce overhead. Findings and policy decisions come
-from Socket's service; the scanner does not claim that an unreported package
-is universally safe.
+The scanner checks where each package comes from. It sends names and
+versions to Socket in groups. Socket checks for risks and applies your
+team’s rules when you sign in. A scan can miss risks.
+
+## Package sources
+
+The same name and version can hide different code. By default, the scanner
+warns you if a package comes from a source other than `registry.npmjs.org`.
+
+If Bun gives no tarball URL, the scanner checks what you asked to install.
+A tag or version alone won’t cause a source warning. If the version is a
+Git link, URL, or file path, the scanner warns you and skips the npm lookup.
+
+List hosts you trust by name or HTTP(S) URL. Leave out login details.
+This trusts all paths on each host and port you list.
+
+```sh
+export SOCKET_BUN_SCANNER_TRUSTED_REGISTRIES="npm.example.com,https://registry.example.com/npm/"
+```
+
+To block installs from sources you don’t trust, set
+`SOCKET_BUN_SCANNER_UNTRUSTED_REGISTRY_LEVEL=fatal`.
 
 ## Troubleshooting
 
