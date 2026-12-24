@@ -214,7 +214,7 @@ overrides:
   '@socketregistry/packageurl-js': 1.6.0
   '@socketsecurity/lib': 7.1.0
   '@socketsecurity/registry': 2.0.5
-  '@socketsecurity/sdk': 4.6.1
+  '@socketsecurity/sdk': 4.6.2
   '@swc/core': 1.16.1
   '@vitiate/core@0.3.1>@swc/core': 1.15.41
   brace-expansion@>=4: 5.0.12
@@ -292,8 +292,8 @@ importers:
         specifier: 'catalog:'
         version: '@socketsecurity/lib@7.1.0(typescript@7.1.0-dev.20261008.1)'
       '@socketsecurity/sdk':
-        specifier: 4.6.1
-        version: 4.6.1
+        specifier: 4.6.2
+        version: 4.6.2
       '@types/node':
         specifier: 'catalog:'
         version: 26.6.4
@@ -450,8 +450,8 @@ packages:
       typescript:
         optional: true
 
-  '@socketsecurity/sdk@4.6.1':
-    resolution: {integrity: sha512-yocX032AV59yocIR8eH5MS1gzGbgfMDnnygUXHlB9pFN4OGZJzlBrDnjg0TskfwFM+R4FXk8bT8HgR3TwSFWxg==}
+  '@socketsecurity/sdk@4.6.2':
+    resolution: {integrity: sha512-u/2fxwQzW1OPvCBHX9cX4YSoyEBaRXHKPp5dHvK/VXMc/IH1VL3OXV2ExCikmwHxBgxHcds4tscD+TfWkgsXEw==}
     engines: {node: '>=18.20.8', npm: '>=10.8.2', pnpm: '>=12.23.0'}
 
   '@types/node@26.6.4':
@@ -833,7 +833,7 @@ snapshots:
     optionalDependencies:
       typescript: 7.1.0-dev.20261008.1
 
-  '@socketsecurity/sdk@4.6.1': {}
+  '@socketsecurity/sdk@4.6.2': {}
 
   '@types/node@26.6.4':
     dependencies:
